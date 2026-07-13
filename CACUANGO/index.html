@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuentos de Nuestra Comunidad - Juegos</title>
+<style>
+  :root{
+    --verde: #7ed321;
+    --verde-oscuro: #5fb814;
+    --azul: #0e4d78;
+    --rojo: #c81d25;
+    --rojo-oscuro: #a3151b;
+    --crema: #f0e9dd;
+    --texto: #1a1a1a;
+    --fondo: #ffffff;
+    --fondo-card: #ffffff;
+    --borde-card: #e5e5e5;
+    --gris-claro: #f4f4f4;
+    --sombra: rgba(0,0,0,0.08);
+    --hero-fondo: var(--crema);
+    --hero-texto-sec: #555555;
+    --hero-puntos: #1565c055;
+  }
+
+  [data-theme="oscuro"]{
+    --texto: #f0f0f0;
+    --fondo: #14171a;
+    --fondo-card: #1e2226;
+    --borde-card: #2c3136;
+    --gris-claro: #1b1e21;
+    --sombra: rgba(0,0,0,0.4);
+    --hero-fondo: #1c2024;
+    --hero-texto-sec: #c7ced4;
+    --hero-puntos: #5cc9f555;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    transition: background .25s ease, color .25s ease;
+  }
+
+  /* ---------- BARRA SUPERIOR DE CONTACTO ---------- */
+  .barra-superior{
+    background: #0b3d63;
+    color: #ffffff;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+
+  .barra-superior .mensaje-bienvenida{
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  .barra-superior .contacto-superior{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .barra-superior a{
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .barra-superior a:hover{
+    text-decoration: underline;
+  }
+
+  @media (max-width: 700px){
+    .barra-superior{
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  /* ---------- ENCABEZADO ---------- */
+  header.top{
+    background: var(--azul);
+    color: #ffffff;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .institucion img.cuadrada{
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 4px;
+  }
+
+  .institucion{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .institucion img{
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .institucion.derecha{
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .institucion span{
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .titulo-principal{
+    flex: 2;
+    min-width: 280px;
+    text-align: center;
+  }
+
+  .titulo-principal h1{
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+    font-weight: 800;
+  }
+
+  .titulo-principal p{
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  /* ---------- NAV ---------- */
+  nav.principal{
+    background: var(--rojo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+  }
+
+  nav.principal a{
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav.principal a:hover,
+  nav.principal a.activo{
+    border-bottom: 2px solid #ffffff;
+  }
+
+  .buscar{
+    display:flex;
+    align-items:center;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    gap: 6px;
+  }
+
+  .buscar input{
+    border:none;
+    background:transparent;
+    outline:none;
+    font-size: 0.9rem;
+    color:#ffffff;
+    width: 130px;
+  }
+
+  .buscar input::placeholder{
+    color: rgba(255,255,255,0.75);
+  }
+
+  .toggle-oscuro{
+    background: rgba(255,255,255,0.25);
+    border:none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#ffffff;
+  }
+
+  /* ---------- INICIO (HERO) ---------- */
+  .hero{
+    position: relative;
+    background: var(--hero-fondo);
+    overflow: hidden;
+    padding: 90px 24px 100px;
+    text-align: center;
+    transition: background .25s ease;
+  }
+
+  .hero .puntos{
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--hero-puntos) 1.5px, transparent 1.5px);
+    background-size: 46px 46px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero-contenido{
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .hero h2{
+    font-size: 2.9rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .hero h2 .a{ color: #0b3d63; }
+  .hero h2 .b{ color: #1565c0; }
+  .hero h2 .c{ color: #2a9df4; }
+  .hero h2 .d{ color: #5cc9f5; }
+
+  [data-theme="oscuro"] .hero h2 .a{ color: #4fa8e8; }
+
+  .hero p{
+    margin-top: 22px;
+    font-size: 1.1rem;
+    color: var(--hero-texto-sec);
+    line-height: 1.6;
+  }
+
+  .hero-botones{
+    margin-top: 34px;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-explorar{
+    background: #fff;
+    color: #1565c0;
+    border: 2px solid #1565c0;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .btn-explorar:hover{
+    background: #1565c0;
+    color: #fff;
+  }
+
+  /* ---------- SOBRE LA CIUDAD (oscuro) ---------- */
+  .seccion-ciudad{
+    background: #14171a;
+    color: #f0f0f0;
+    padding: 50px 24px;
+  }
+
+  .contenedor-ciudad{
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .tarjeta-oscura{
+    background: #1c2024;
+    border-left: 5px solid var(--rojo);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 28px;
+  }
+
+  .tarjeta-oscura h2{
+    text-align: center;
+    font-size: 1.9rem;
+    margin-bottom: 18px;
+  }
+
+  .tarjeta-oscura p{
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  .tarjeta-ubicacion{
+    background: #1c2024;
+    border-radius: 10px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .texto-ubicacion{
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .texto-ubicacion h3{
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+
+  .texto-ubicacion p{
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  .imagen-ubicacion{
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .imagen-ubicacion img{
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* ---------- MAPA FINAL ---------- */
+  .seccion-mapa{
+    background: #14171a;
+    padding: 0 24px 0;
+  }
+
+  .contenedor-mapa{
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .contenedor-mapa iframe{
+    width: 100%;
+    height: 340px;
+    border: 0;
+    display: block;
+  }
+
+  .barra-contacto{
+    background: var(--verde);
+    color: #1a1a1a;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .barra-contacto h4{
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .barra-contacto p{
+    font-size: 0.9rem;
+    margin: 4px 0;
+  }
+
+  .barra-contacto .marca-unl{
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.6rem;
+    margin: 10px 0;
+  }
+
+  .barra-contacto a{
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+
+  .barra-contacto .copy{
+    margin-top: 14px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .tarjeta-ubicacion.invertida{
+    flex-direction: row-reverse;
+  }
+
+  .tarjeta-oferta ul{
+    list-style: none;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .tarjeta-oferta li{
+    padding: 10px 0 10px 30px;
+    position: relative;
+    line-height: 1.5;
+    opacity: 0.9;
+    border-bottom: 1px solid #2c3136;
+  }
+
+  .tarjeta-oferta li:last-child{ border-bottom: none; }
+
+  .tarjeta-oferta li::before{
+    content: "🎓";
+    position: absolute;
+    left: 0;
+  }
+
+  .galeria-escuela{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .galeria-escuela img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  @media (max-width: 700px){
+    .galeria-escuela{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- BIBLIOTECA ---------- */
+  .seccion-biblioteca{
+    background: #14171a;
+    color: #f0f0f0;
+    padding: 50px 24px 70px;
+  }
+
+  .contenedor-biblioteca{
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .encabezado-biblioteca{
+    background: #1c2024;
+    border-left: 5px solid var(--verde);
+    border-radius: 10px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .encabezado-biblioteca h2{
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+  }
+
+  .encabezado-biblioteca p{
+    opacity: 0.85;
+  }
+
+  .grid-biblioteca{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .columna-secundaria{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .tarjeta-cuento{
+    background: #1c2024;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .tarjeta-cuento h3{
+    font-size: 1.15rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .tarjeta-cuento h3 .destacado{
+    display:block;
+    color: var(--verde);
+    font-size: 1.3rem;
+    margin-top: 4px;
+  }
+
+  .tarjeta-cuento p{
+    text-align: center;
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin: 10px 0 18px;
+    line-height: 1.5;
+  }
+
+  .btn-ver-cuento{
+    display: block;
+    margin: 0 auto;
+    background: var(--verde);
+    border: none;
+    padding: 10px 26px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+
+  .btn-ver-cuento:hover{ background: var(--verde-oscuro); }
+
+  /* Cuento principal: texto arriba, video grande abajo */
+  .tarjeta-cuento.principal video{
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    background: #000;
+    display: block;
+    aspect-ratio: 16/9;
+  }
+
+  /* Cuentos secundarios: texto + video pequeño en fila */
+  .tarjeta-cuento.secundaria{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tarjeta-cuento.secundaria .info-secundaria{
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .tarjeta-cuento.secundaria .info-secundaria h3,
+  .tarjeta-cuento.secundaria .info-secundaria p{
+    text-align: left;
+  }
+
+  .tarjeta-cuento.secundaria .info-secundaria .btn-ver-cuento{
+    margin: 0;
+  }
+
+  .tarjeta-cuento.secundaria video{
+    width: 190px;
+    aspect-ratio: 16/10;
+    border-radius: 10px;
+    background: #000;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px){
+    .grid-biblioteca{ grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 500px){
+    .tarjeta-cuento.secundaria{ flex-direction: column; }
+    .tarjeta-cuento.secundaria video{ width: 100%; }
+  }
+
+  /* ---------- CURSOR PERSONALIZADO ---------- */
+  @media (hover: hover) and (pointer: fine){
+    body{ cursor: none; }
+
+    #cursor-punto, #cursor-anillo{
+      position: fixed;
+      top: 0; left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-punto{
+      width: 6px;
+      height: 6px;
+      background: #d4af37;
+    }
+    #cursor-anillo{
+      width: 30px;
+      height: 30px;
+      border: 2px solid #d4af37;
+      opacity: 0.6;
+      transition: width .18s ease, height .18s ease, opacity .18s ease, border-color .18s ease;
+    }
+    #cursor-anillo.activo{
+      width: 46px;
+      height: 46px;
+      opacity: 0.9;
+      border-color: #7ed321;
+    }
+
+    .particula-oro{
+      position: fixed;
+      top: 0; left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d4af37;
+      pointer-events: none;
+      z-index: 9998;
+      animation: flotar-particula 0.9s ease-out forwards;
+    }
+    @keyframes flotar-particula{
+      0%{ opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      100%{ opacity: 0; transform: translate(-50%, -50%) translateY(-24px) scale(0.4); }
+    }
+  }
+
+  /* ---------- MODAL COMPARTIR ---------- */
+  .fondo-modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .fondo-modal.visible{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .panel-compartir{
+    background: #1c2024;
+    color: #f0f0f0;
+    width: 320px;
+    max-width: 90vw;
+    border-radius: 16px;
+    padding: 26px;
+    transform: translateY(14px);
+    transition: transform .2s ease;
+  }
+  .fondo-modal.visible .panel-compartir{
+    transform: translateY(0);
+  }
+
+  .panel-compartir h3{
+    text-align: center;
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+  }
+
+  .opciones-compartir{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .opcion-compartir{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: #262b30;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 8px;
+    color: #f0f0f0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .opcion-compartir:hover{
+    background: #323942;
+    transform: translateY(-2px);
+  }
+  .opcion-compartir .icono-compartir{
+    font-size: 1.6rem;
+  }
+
+  .fila-enlace{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .fila-enlace input{
+    flex: 1;
+    background: #262b30;
+    border: 1px solid #3a3f45;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #f0f0f0;
+    font-size: 0.85rem;
+    min-width: 0;
+  }
+  .fila-enlace button{
+    background: var(--verde);
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fila-enlace button:hover{ background: var(--verde-oscuro); }
+
+  .cerrar-modal{
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+    border: 1px solid #3a3f45;
+    color: #f0f0f0;
+    border-radius: 20px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .cerrar-modal:hover{ background: #262b30; }
+
+  /* ---------- SECCION JUEGOS ---------- */
+  .seccion-juegos{
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+
+  .encabezado-seccion{
+    background: var(--gris-claro);
+    border-left: 6px solid var(--verde);
+    border-radius: 10px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .encabezado-seccion h2{
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .encabezado-seccion p{
+    opacity: 0.8;
+  }
+
+  .grid-juegos{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .tarjeta-juego{
+    background: var(--fondo-card);
+    border: 1px solid var(--borde-card);
+    border-radius: 12px;
+    overflow: hidden;
+    display:flex;
+    gap: 18px;
+    padding: 18px;
+    box-shadow: 0 2px 8px var(--sombra);
+    transition: transform .2s ease;
+  }
+
+  .tarjeta-juego:hover{
+    transform: translateY(-3px);
+  }
+
+  .miniatura{
+    width: 130px;
+    height: 100px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #1a1a1a, #3a2a10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: #d4af37;
+    font-size: 0.7rem;
+    text-align:center;
+    padding: 6px;
+  }
+
+  .info-juego h3{
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .info-juego p{
+    font-size: 0.88rem;
+    opacity: 0.8;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .btn-jugar{
+    background: var(--verde);
+    border:none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #1a1a1a;
+    transition: background .2s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .btn-jugar:hover{
+    background: var(--verde-oscuro);
+  }
+
+  /* ---------- BOTONES FLOTANTES ---------- */
+  .flotante{
+    position: fixed;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #1a1a1a;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 1.2rem;
+    cursor:pointer;
+    box-shadow: 0 4px 10px var(--sombra);
+  }
+
+  .flotante.compartir{ bottom: 90px; }
+  .flotante.subir{ bottom: 30px; }
+
+  @media (max-width: 700px){
+    header.top{ flex-direction: column; text-align:center; }
+    .institucion, .institucion.derecha{ justify-content:center; text-align:center; }
+    nav.principal{ gap: 16px; }
+  }
+</style>
+</head>
+<body data-theme="claro">
+
+<div class="barra-superior">
+  <span class="mensaje-bienvenida">Bienvenidos al apartado para Cuentos, costumbres, tradiciones y saberes para la interculturalidad en instituciones educativas.</span>
+  <span class="contacto-superior">✉️ <a href="mailto:jazmin.tutillo@unl.edu.ec">jazmin.tutillo@unl.edu.ec</a></span>
+</div>
+
+<div id="cursor-punto"></div>
+<div id="cursor-anillo"></div>
+
+
+<header class="top">
+  <div class="institucion">
+    <img src="Universidad-Nacional-de-Loja-UNL.png"  alt="Escudo Universidad Nacional de Loja">
+    <span>Universidad<br>Nacional<br>de Loja</span>
+  </div>
+
+  <div class="titulo-principal">
+    <h1>CUENTOS DE<br>NUESTRA COMUNIDAD</h1>
+    <p>CARRERA DE PEDAGOGÍA DE LAS CIENCIAS EXPERIMENTALES INFORMÁTICA</p>
+  </div>
+
+  <div class="institucion derecha">
+    <span>Unidad<br>Educativa<br>"Unidad Educativa Intercultural Bilingue "Dolores Cacuango"</span>
+    <img class="cuadrada" src="images.jpg" alt="Dolores Cacuango">
+  </div>
+</header>
+
+<nav class="principal">
+  <a href="#inicio" class="activo"> Inicio</a>
+  <a href="#comunidad"> Nuestra Comunidad</a>
+  <a href="#biblioteca">Biblioteca</a>
+  <a href="#juegos"> Juegos</a>
+  <div class="buscar">
+     <input type="text" placeholder="Buscar...">
+  </div>
+  <button class="toggle-oscuro" onclick="alternarTema()">
+    <span id="icono-tema">🌙</span> <span id="texto-tema">Oscuro</span>
+  </button>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="puntos"></div>
+  <div class="hero-contenido">
+    <h2><span class="a">Bienvenido a</span> <span class="b">tu Espacio</span> <span class="c">Digi</span><span class="d">tal</span></h2>
+    <p>Conecta, aprende y diviértete con nuestra comunidad. Explora recursos, comparte conocimientos y disfruta de experiencias únicas.</p>
+    <div class="hero-botones">
+      <button class="btn-explorar" onclick="document.getElementById('juegos').scrollIntoView({behavior:'smooth'})">Explorar</button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-ciudad">
+  <div class="contenedor-ciudad">
+    <div class="tarjeta-oscura">
+      <h2>Bienvenidos a Cayambe</h2>
+      <p>
+        Custodiada por el majestuoso e imponente volcán nevado que le da su nombre, Cayambe es una joya andina en la provincia de Pichincha donde el frío de la altura se abraza con la calidez de su gente. Es una tierra de contrastes mágicos: de sus suelos brotan algunas de las rosas más hermosas del mundo y en sus calles se respira el delicioso aroma de sus tradicionales bizcochos a la leña, acompañados de queso de hoja. Vibrante en cultura, rica en tradiciones indígenas y atravesada por la línea equinoccial, Cayambe es un paraje inolvidable que cautiva los sentidos y abraza el alma de quien la visita.
+      </p>
+    </div>
+
+    <div class="tarjeta-ubicacion">
+      <div class="texto-ubicacion">
+        <h3>Ubicación</h3>
+        <p>
+          Cayambe se encuentra al noreste de la provincia de Pichincha, a poco más de una hora de Quito por la
+          Panamericana Norte. Su cabecera cantonal está a unos 2830 metros sobre el nivel del mar, con una
+          temperatura promedio que ronda entre los 8 y 22 °C. Además de la ciudad, el cantón incluye parroquias
+          rurales como Cangahua, Olmedo, Ascázubi y Otón, rodeadas de haciendas, lagunas y zonas de páramo.
+        </p>
+      </div>
+      <div class="imagen-ubicacion">
+        <img src="cayambe.webp" alt="Cayambe, Pichincha">
+      </div>
+    </div>
+  </div>
+</section>
+
+ <div class="trjeta_Bandera">
+      <div class="texto-ubicacion">
+        <h4>Simbologia</h4>
+        <p>
+          La bandera del cantón Cayambe está diseñada con tres franjas horizontales de igual tamaño, cuyos colores cargan una profunda simbología: la franja superior es amarilla, representando la riqueza del suelo, la producción agrícola y el sol equinoccial; la franja central es blanca, simbolizando la paz, la nobleza de su gente y las nieves perpetuas de su majestuoso volcán; y la franja inferior es verde, reflejando la esperanza y la fertilidad de sus campos andinos. En versiones institucionales y conmemorativas, se incorpora con orgullo el escudo del cantón en el centro, el cual resalta elementos sagrados como el imponente nevado Cayambe, el sol brillante y un castillo dorado que evoca la fortaleza histórica de su pueblo.
+        </p>
+      </div>
+      <div class="imagen-ubicacion">
+        <img src="XX-cayambe.png" alt="Cayambe, Pichincha">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-ciudad" id="comunidad">
+  <div class="contenedor-ciudad">
+    <div class="tarjeta-oscura">
+      <h2>Conoce la Unidad Educativa Intercultural Bilingüe "Dolores Cacuango"</h2>
+      <p>
+        La Unidad Educativa Intercultural Bilingüe "Dolores Cacuango" está ubicada en la comunidad de Cochapamba,
+        parroquia Cangahua, cantón Cayambe, provincia de Pichincha. Es una institución comprometida con la
+        educación intercultural bilingüe, que fortalece la identidad, la lengua y los saberes ancestrales del
+        pueblo Kayambi junto con una formación académica de calidad.
+      </p>
+    </div>
+
+    <div class="tarjeta-ubicacion" style="margin-bottom:28px;">
+      <div class="texto-ubicacion">
+        <h3>Misión</h3>
+        <p>
+          Formar niñas, niños y jóvenes de la comunidad de Cochapamba con una educación intercultural bilingüe
+          de calidad y calidez, que fortalezca su identidad cultural, su lengua materna (Kichwa) y el español,
+          promoviendo valores, saberes ancestrales y competencias necesarias para su desarrollo integral y el
+          buen vivir de su comunidad.
+        </p>
+      </div>
+      <div class="imagen-ubicacion">
+        <img src="https://placehold.co/600x400/2b2f33/ffffff?text=Misi%C3%B3n" alt="Misión de la institución">
+      </div>
+    </div>
+
+    <div class="tarjeta-ubicacion invertida" style="margin-bottom:28px;">
+      <div class="texto-ubicacion">
+        <h3>Visión</h3>
+        <p>
+          Ser una institución educativa intercultural bilingüe referente en la parroquia de Cangahua, reconocida
+          por formar generaciones críticas, respetuosas de su cultura e identidad, capaces de aportar al
+          desarrollo de su comunidad y del cantón Cayambe, en armonía con la naturaleza y los saberes de sus
+          ancestros.
+        </p>
+      </div>
+      <div class="imagen-ubicacion">
+        <img src="https://placehold.co/600x400/2b2f33/ffffff?text=Visi%C3%B3n" alt="Visión de la institución">
+      </div>
+    </div>
+
+    <div class="tarjeta-oscura tarjeta-oferta" style="margin-bottom:28px;">
+      <h2>Oferta Educativa</h2>
+      <ul>
+        <li>Educación Inicial</li>
+        <li>Educación General Básica (EGB) intercultural bilingüe</li>
+        <li>Bachillerato General Unificado</li>
+        <li>Enseñanza de la lengua Kichwa y rescate de saberes ancestrales</li>
+        <li>Actividades culturales, deportivas y comunitarias</li>
+      </ul>
+    </div>
+
+    <div class="tarjeta-oscura">
+      <h2>Nuestra Escuela en Imágenes</h2>
+      <div class="galeria-escuela">
+        <img src="https://placehold.co/500x400/3a3f45/ffffff?text=Escuela+1" alt="Unidad Educativa Dolores Cacuango - foto 1">
+        <img src="https://placehold.co/500x400/3a3f45/ffffff?text=Escuela+2" alt="Unidad Educativa Dolores Cacuango - foto 2">
+        <img src="https://placehold.co/500x400/3a3f45/ffffff?text=Escuela+3" alt="Unidad Educativa Dolores Cacuango - foto 3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-biblioteca" id="biblioteca">
+  <div class="contenedor-biblioteca">
+    <div class="encabezado-biblioteca">
+      <h2>Biblioteca de Cuentos</h2>
+      <p>Explora los cuentos y selecciona el que más sea de tu agrado</p>
+    </div>
+
+    <div class="grid-biblioteca">
+
+      <!-- CUENTO 1: tarjeta principal, video grande -->
+      <div class="tarjeta-cuento principal">
+        <h3>Cuento 1: de la Comunidad<span class="destacado">Nombre del cuento 1</span></h3>
+        <p>Breve descripción del cuento 1.</p>
+        <button class="btn-ver-cuento">Ver cuento</button>
+        <!-- Reemplaza el src por la ruta de tu video, por ejemplo: videos/cuento1.mp4 -->
+        <video controls poster="https://placehold.co/800x450/2b2f33/ffffff?text=Cuento+1">
+          <source src="" type="video/mp4">
+          Tu navegador no soporta el video.
+        </video>
+      </div>
+
+      <!-- CUENTOS 2 Y 3: tarjetas secundarias, video pequeño a la derecha -->
+      <div class="columna-secundaria">
+        <div class="tarjeta-cuento secundaria">
+          <div class="info-secundaria">
+            <h3>Cuento 2<span class="destacado">Nombre del cuento 2</span></h3>
+            <p>Breve descripción del cuento 2.</p>
+          </div>
+          <!-- Reemplaza el src por la ruta de tu video, por ejemplo: videos/cuento2.mp4 -->
+          <video controls poster="https://placehold.co/300x188/2b2f33/ffffff?text=Cuento+2">
+            <source src="" type="video/mp4">
+            Tu navegador no soporta el video.
+          </video>
+        </div>
+
+        <div class="tarjeta-cuento secundaria">
+          <div class="info-secundaria">
+            <h3>Cuento 3<span class="destacado">Nombre del cuento 3</span></h3>
+            <p>Breve descripción del cuento 3.</p>
+          </div>
+          <!-- Reemplaza el src por la ruta de tu video, por ejemplo: videos/cuento3.mp4 -->
+          <video controls poster="https://placehold.co/300x188/2b2f33/ffffff?text=Cuento+3">
+            <source src="" type="video/mp4">
+            Tu navegador no soporta el video.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="seccion-juegos" id="juegos">
+  <div class="encabezado-seccion">
+    <h2>Juegos</h2>
+    <p>Pon a prueba tu conocimiento sobre la leyenda "El Toro de los Andes"</p>
+  </div>
+
+  <div class="grid-juegos">
+    <div class="tarjeta-juego">
+      <div class="miniatura">🎯 Quiz</div>
+      <div class="info-juego">
+        <h3>🎯 Juego 1<br>Quiz - El Toro de los Andes</h3>
+        <p>Responde 8 preguntas sobre la leyenda del curandero de Cochapamba</p>
+        <a class="btn-jugar" href="juegos/juego1-quiz.html">Jugar ›</a>
+      </div>
+    </div>
+
+    <div class="tarjeta-juego">
+      <div class="miniatura">📜 Ordena</div>
+      <div class="info-juego">
+        <h3>📜 Juego 2<br>Ordena la Historia</h3>
+        <p>Reconstruye en orden los eventos de la leyenda</p>
+        <a class="btn-jugar" href="juegos/juego2-ordena.html">Jugar ›</a>
+      </div>
+    </div>
+
+    <div class="tarjeta-juego">
+      <div class="miniatura">🧠 Memorama</div>
+      <div class="info-juego">
+        <h3>🧠 Juego 3<br>Memorama</h3>
+        <p>Encuentra los pares de personajes y elementos del cuento</p>
+        <a class="btn-jugar" href="juegos/juego3-memorama.html">Jugar ›</a>
+      </div>
+    </div>
+
+    <div class="tarjeta-juego">
+      <div class="miniatura">🔎 Sopa de letras</div>
+      <div class="info-juego">
+        <h3>🔎 Juego 4<br>Sopa de Letras</h3>
+        <p>Busca las palabras clave escondidas en la leyenda</p>
+        <a class="btn-jugar" href="juegos/juego4-sopa.html">Jugar ›</a>
+      </div>
+    </div>
+
+    <div class="tarjeta-juego">
+      <div class="miniatura">🧩 Rompecabezas</div>
+      <div class="info-juego">
+        <h3>🧩 Juego 5<br>Rompecabezas</h3>
+        <p>Arma la imagen del toro negro intercambiando las piezas</p>
+        <a class="btn-jugar" href="juegos/juego5-rompecabezas.html">Jugar ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-mapa">
+  <div class="contenedor-mapa">
+    <iframe
+      src="https://www.google.com/maps?q=Cayambe,Pichincha,Ecuador&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mapa de Cayambe, Pichincha">
+    </iframe>
+  </div>
+
+  <div class="barra-contacto">
+    <h4>Ciudad Universitaria Guillermo Falconí</h4>
+    <p>Loja - Ecuador</p>
+    <div class="marca-unl">unl</div>
+    <p>📞 07 2593550 (Opción 1 - Presencial)</p>
+    <p>📞 07 2593550 (Opción 2 - Distancia)</p>
+    <p>✉️ comunicacion@unl.edu.ec</p>
+    <p>📍 <a href="https://www.google.com/maps?q=Cayambe,Pichincha,Ecuador" target="_blank">Ver ubicación en el mapa</a></p>
+    <p class="copy">© 2026 Universidad Nacional de Loja. Todos los derechos reservados.</p>
+  </div>
+</section>
+
+<button class="flotante compartir" title="Compartir" onclick="abrirCompartir()">🔗</button>
+<button class="flotante subir" title="Subir" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+<script>
+  (function(){
+    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const punto = document.getElementById('cursor-punto');
+    const anillo = document.getElementById('cursor-anillo');
+    let anilloX = 0, anilloY = 0, mouseX = 0, mouseY = 0;
+    let ultimaParticula = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      punto.style.left = mouseX + 'px';
+      punto.style.top = mouseY + 'px';
+
+      const ahora = Date.now();
+      if(ahora - ultimaParticula > 45){
+        ultimaParticula = ahora;
+        crearParticula(mouseX, mouseY);
+      }
+    });
+
+    function animarAnillo(){
+      anilloX += (mouseX - anilloX) * 0.18;
+      anilloY += (mouseY - anilloY) * 0.18;
+      anillo.style.left = anilloX + 'px';
+      anillo.style.top = anilloY + 'px';
+      requestAnimationFrame(animarAnillo);
+    }
+    animarAnillo();
+
+    function crearParticula(x, y){
+      const p = document.createElement('div');
+      p.className = 'particula-oro';
+      p.style.left = (x + (Math.random()*10 - 5)) + 'px';
+      p.style.top = (y + (Math.random()*10 - 5)) + 'px';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 900);
+    }
+
+    const interactivos = 'a, button, .btn-jugar, .carta, .celda, li[draggable]';
+    document.addEventListener('mouseover', (e) => {
+      if(e.target.closest(interactivos)) anillo.classList.add('activo');
+    });
+    document.addEventListener('mouseout', (e) => {
+      if(e.target.closest(interactivos)) anillo.classList.remove('activo');
+    });
+  })();
+
+  function abrirCompartir(){
+    const modal = document.getElementById('modal-compartir');
+    document.getElementById('input-enlace').value = window.location.href;
+    modal.classList.add('visible');
+  }
+
+  function cerrarCompartir(){
+    document.getElementById('modal-compartir').classList.remove('visible');
+  }
+
+  function cerrarSiEsFondo(e){
+    if(e.target.id === 'modal-compartir') cerrarCompartir();
+  }
+
+  function compartirEn(red){
+    const url = encodeURIComponent(window.location.href);
+    const texto = encodeURIComponent('Cuentos de Nuestra Comunidad - Conoce la leyenda de El Toro de los Andes');
+    let enlace = '';
+    if(red === 'facebook'){
+      enlace = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    } else if(red === 'whatsapp'){
+      enlace = `https://wa.me/?text=${texto}%20${url}`;
+    } else if(red === 'twitter'){
+      enlace = `https://twitter.com/intent/tweet?url=${url}&text=${texto}`;
+    } else if(red === 'correo'){
+      enlace = `mailto:?subject=${texto}&body=${url}`;
+    }
+    window.open(enlace, '_blank', 'noopener,noreferrer,width=600,height=500');
+  }
+
+  function copiarEnlace(){
+    const input = document.getElementById('input-enlace');
+    input.select();
+    navigator.clipboard.writeText(input.value).then(() => {
+      const btn = document.getElementById('btn-copiar');
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  }
+
+  function alternarTema(){
+    const body = document.body;
+    const esOscuro = body.getAttribute('data-theme') === 'oscuro';
+    body.setAttribute('data-theme', esOscuro ? 'claro' : 'oscuro');
+    document.getElementById('icono-tema').textContent = esOscuro ? '🌙' : '☀️';
+    document.getElementById('texto-tema').textContent = esOscuro ? 'Oscuro' : 'Claro';
+  }
+</script>
+
+<div class="fondo-modal" id="modal-compartir" onclick="cerrarSiEsFondo(event)">
+  <div class="panel-compartir">
+    <h3>Compartir esta página</h3>
+    <div class="opciones-compartir">
+      <button class="opcion-compartir" onclick="compartirEn('facebook')">
+        <span class="icono-compartir">📘</span> Facebook
+      </button>
+      <button class="opcion-compartir" onclick="compartirEn('whatsapp')">
+        <span class="icono-compartir">💬</span> WhatsApp
+      </button>
+      <button class="opcion-compartir" onclick="compartirEn('twitter')">
+        <span class="icono-compartir">🐦</span> X / Twitter
+      </button>
+      <button class="opcion-compartir" onclick="compartirEn('correo')">
+        <span class="icono-compartir">✉️</span> Correo
+      </button>
+    </div>
+    <div class="fila-enlace">
+      <input type="text" id="input-enlace" readonly>
+      <button onclick="copiarEnlace()" id="btn-copiar">Copiar</button>
+    </div>
+    <button class="cerrar-modal" onclick="cerrarCompartir()">Cerrar</button>
+  </div>
+</div>
+
+</body>
+</html>
